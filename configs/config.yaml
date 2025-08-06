@@ -1,0 +1,23 @@
+server:
+  http:
+    addr: 0.0.0.0:8080
+    timeout: 1s
+  grpc:
+    addr: 0.0.0.0:9080
+    timeout: 1s
+data:
+  database:
+    driver: mysql
+    source: eleuser:Y_Dev_KKll@tcp(mysql-server:3306)/notice?charset=utf8mb4&parseTime=True&loc=Local
+    idle: 1
+    active: 5
+  redis:
+    addr: 127.0.0.1:6379
+    read_timeout: 0.2s
+    write_timeout: 0.2s
+
+discovery:
+  consul:
+    address: 127.0.0.1:8500
+    timeout: 10s
+

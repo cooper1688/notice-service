@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package api.notice;
+
+import "google/protobuf/timestamp.proto";
+import "google/api/annotations.proto";
+
+option go_package = "notice-service/api/notice;notice";
+option java_multiple_files = true;
+option java_package = "api.notice";
+
+service Notice {
+	rpc CreateNotice (CreateNoticeRequest) returns (CreateNoticeReply) {
+		option (google.api.http) = {
+			post: "/v1/notice"
+			body: "*"
+		};
+	};
+	rpc UpdateNotice (UpdateNoticeRequest) returns (UpdateNoticeReply);
+	rpc DeleteNotice (DeleteNoticeRequest) returns (DeleteNoticeReply);
+	rpc GetNotice (GetNoticeRequest) returns (GetNoticeReply) {
+		option (google.api.http) = {
+			get: "/v1/notice/{noticeId}"
+		};
+	};
+	rpc ListNotice (ListNoticeRequest) returns (ListNoticeReply){
+		option (google.api.http) = {
+			get: "/v1/notices"
+		};
+	};
+}
+
+message CreateNoticeRequest {
+	int64  userId = 1;
+	string title = 2;
+	google.protobuf.Timestamp expiredAt = 3;
+}
+message CreateNoticeReply {
+	int64 noticeId = 1;
+}
+
+message UpdateNoticeRequest {}
+message UpdateNoticeReply {}
+
+message DeleteNoticeRequest {}
+message DeleteNoticeReply {}
+
+message GetNoticeRequest {
+	int64 noticeId = 1;
+}
+message GetNoticeReply {
+	int64 noticeId = 1;
+	int64  userId = 2;
+	string title = 3;
+	google.protobuf.Timestamp expiredAt = 4;
+}
+
+message ListNoticeRequest {
+	int32 page = 1;
+	int32 pageSize = 2;
+}
+message ListNoticeReply {
+	repeated GetNoticeReply notices = 1;
+}

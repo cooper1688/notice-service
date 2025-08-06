@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package api.notice_user.v1;
+
+import "errors/errors.proto";
+import "google/api/annotations.proto";
+
+option go_package = "notice-user/api/notice_user/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.notice_user.v1";
+
+service NoticeUser {
+	rpc CreateNoticeUser (CreateNoticeUserRequest) returns (CreateNoticeUserReply) {
+		option (google.api.http) = {
+			post: "/v1/notice_user"
+			body: "*"
+		};
+	};
+	rpc UpdateNoticeUser (UpdateNoticeUserRequest) returns (UpdateNoticeUserReply);
+	rpc DeleteNoticeUser (DeleteNoticeUserRequest) returns (DeleteNoticeUserReply);
+	rpc GetNoticeUser (GetNoticeUserRequest) returns (GetNoticeUserReply);
+	rpc ListNoticeUser (ListNoticeUserRequest) returns (ListNoticeUserReply);
+}
+
+message CreateNoticeUserRequest {
+	string userName = 1;
+	string password = 2;
+	string nickname = 3;
+}
+message CreateNoticeUserReply {
+	int64 id = 1;
+}
+
+message UpdateNoticeUserRequest {}
+message UpdateNoticeUserReply {}
+
+message DeleteNoticeUserRequest {}
+message DeleteNoticeUserReply {}
+
+message GetNoticeUserRequest {
+	int64 id = 1;
+}
+message GetNoticeUserReply {
+	int64 id = 1;
+	string userName = 2;
+	string nickname = 3;
+}
+
+message ListNoticeUserRequest {}
+message ListNoticeUserReply {}
+
+
+enum ErrorReason {
+	// 设置缺省错误码
+	option (errors.default_code) = 500;
+
+	// 为某个枚举单独设置错误码
+	USER_NOT_FOUND = 0 [(errors.code) = 404];
+
+	CONTENT_MISSING = 1 [(errors.code) = 400];
+}
