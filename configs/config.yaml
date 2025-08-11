@@ -20,4 +20,7 @@ discovery:
   consul:
     address: 127.0.0.1:8500
     timeout: 10s
+    
+otel:
+  traceEndpointDomain: "127.0.0.1"
 

@@ -1,6 +1,7 @@
 package server
 
 import (
+	"github.com/go-kratos/kratos/v2/middleware/tracing"
 	v1 "notice-service/api/helloworld/v1"
 	"notice-service/internal/conf"
 	"notice-service/internal/service"
@@ -16,6 +17,7 @@ func NewGRPCServer(c *conf.Server, greeter *service.GreeterService, notice *serv
 	var opts = []grpc.ServerOption{
 		grpc.Middleware(
 			recovery.Recovery(),
+			tracing.Server(),
 		),
 	}
 	if c.Grpc.Network != "" {
